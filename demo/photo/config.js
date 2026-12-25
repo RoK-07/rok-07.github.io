@@ -1,0 +1,1 @@
+window.SITE={"name": "Sample Lens Photography", "whatsapp": "8801000000000"};
