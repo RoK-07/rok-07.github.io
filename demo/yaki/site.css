@@ -64,3 +64,26 @@ aside{position:sticky;top:100px;padding:28px;border-radius:20px;background:var(-
 .flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}.flt button{border:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 20px;border-radius:99px;font-weight:600;cursor:pointer;transition:.3s}.flt button.on{background:var(--ac);border-color:var(--ac);color:#fff}.dish.hide{display:none}
 .logo{letter-spacing:6px}.split2{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}.tall2{aspect-ratio:4/3}.vis{display:grid;gap:22px}.vis small{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--ac)}.vis b{font:500 22px "Shippori Mincho",serif}.vis .btn{justify-self:start}
 @media(max-width:900px){.split2{grid-template-columns:1fr}}
+/* light theme */
+:root{--bg:#fdf7f0;--bg2:#f6ebdf;--ink:#2b1d16;--mu:#7a6a5d;--ac:#e0482f;--ac2:#c43a23;--line:rgba(43,29,22,.1)}
+.demo{background:#e0482f;color:#fff}
+.top{background:rgba(253,247,240,.85);border-color:var(--line)}nav a{color:var(--ink)}
+.home .top:not(.sc){color:#fff}.home .top:not(.sc) nav a{color:#fff}.home .top:not(.sc) .logo{color:#fff}
+.home .top.sc{background:rgba(253,247,240,.9)}.mb i{background:currentColor}.home .top:not(.sc) .mb{color:#fff}
+.hero{color:#fff}.hero:after{background:linear-gradient(180deg,rgba(30,15,8,.6) 0,rgba(30,15,8,.35) 40%,rgba(30,15,8,.55) 70%,rgba(30,15,8,.75))}
+.hero .l{color:#f5ece2}.hero .k{color:#ffb199}.stats{border-color:rgba(255,255,255,.25)}.stats b{color:#ffb199}.stats span{color:#f0e4d8}
+.btn.g{color:#fff}
+.dish .ph{box-shadow:0 14px 30px rgba(120,60,30,.12)}.dt b{color:var(--ac)}
+.steps div{background:#fff;border-color:var(--line);box-shadow:0 10px 30px rgba(120,60,30,.06)}
+.wide:after{background:linear-gradient(90deg,rgba(40,18,8,.8),rgba(40,18,8,.2))}.wc,.wc h2{color:#fff}.wc p{color:#f5ece2}
+.ctab{background:linear-gradient(120deg,#e0482f,#f08a3c);border:0;color:#fff}.ctab .k{color:#ffe2d6}.ctab .btn{background:#fff;color:var(--ac)}
+footer{color:var(--ink);background:var(--bg2)}footer p{color:var(--mu)}
+.ptop{background:radial-gradient(circle at 80% 0,rgba(240,138,60,.2),transparent 55%)}
+.flt button{color:var(--ink)}
+form input,form select,form textarea{background:#fff;color:var(--ink)}aside{background:#fff}aside pre{color:var(--ink)}
+.vis b{color:var(--ink)}
+@media(max-width:760px){nav{background:var(--bg)!important}nav a,.home .top:not(.sc) nav a{color:var(--ink)}body.mo .top,body.mo .top .logo,body.mo .top .mb{color:var(--ink)!important}.wide:after{background:linear-gradient(180deg,rgba(40,18,8,.5),rgba(40,18,8,.85))}}
+.l{color:var(--mu)}.hero .l{color:#f5ece2}
+.band{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:40px 6vw 0}.band .ph{aspect-ratio:3/4;border-radius:22px;box-shadow:0 20px 40px rgba(120,60,30,.18)}.band .ph:nth-child(even){transform:translateY(30px)}
+.band .ph img{animation:fxZoom 8s var(--e) both}
+@media(max-width:760px){.band{grid-template-columns:1fr 1fr;padding:30px 5vw 0}.band .ph:nth-child(even){transform:translateY(20px)}}
