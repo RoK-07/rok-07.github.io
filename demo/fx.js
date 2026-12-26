@@ -4,7 +4,7 @@ function words(h){if(!h||h.dataset.fxd||getComputedStyle(h).animationName!=='non
 function run(){
  const h1=d.querySelector('h1');const n=words(h1)||0;
  if(h1){let el=h1.nextElementSibling,k=0;while(el&&k<4){if(!el.classList.contains('rv')&&getComputedStyle(el).animationName==='none'&&!el.querySelector('.rv')){el.classList.add('fx-up');el.style.animationDelay=(300+n*70+k*140)+'ms'}el=el.nextElementSibling;k++}}
- $$('a,button').forEach(b=>{const cs=getComputedStyle(b);const bg=cs.backgroundColor,bd=parseFloat(cs.borderTopWidth);if(b.closest('nav')&&!/btn|bk|book|cta/i.test(b.className))return;if((bg!=='rgba(0, 0, 0, 0)'&&bg!=='transparent')||bd>0){if(b.offsetWidth<520)b.classList.add('fx-btn')}});
+ $$('a,button').forEach(b=>{const cs=getComputedStyle(b);const bg=cs.backgroundColor,bd=parseFloat(cs.borderTopWidth);if(b.closest('nav')&&!/btn|bk|book|cta/i.test(b.className))return;if(/fixed|absolute|sticky/.test(cs.position))return;if((bg!=='rgba(0, 0, 0, 0)'&&bg!=='transparent')||bd>0){if(b.offsetWidth<520)b.classList.add('fx-btn')}});
  const cta=$$('.fx-btn').find(b=>h1&&h1.parentElement&&h1.parentElement.contains(b));if(cta)cta.classList.add('fx-cta');
  $$('img').forEach(im=>{const p=im.parentElement;if(p&&p!==d.body&&im.offsetWidth>60&&!p.closest('header')&&p.children.length<=3)p.classList.add('fx-img')});
  const pick=$$('main section > *, section > *, .grid > *, [class*=card], [class*=room], footer, h2').filter(e=>!e.closest('.rv,.clip,header,.hero,nav')&&!e.classList.contains('rv')&&!e.querySelector('h1')&&e.offsetHeight>0);
