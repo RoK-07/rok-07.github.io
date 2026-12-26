@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ff5a36">
+<title>ShopNest, demo online shop</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="shop.css?v=1"></head><body>
+<div class="demo">Demo online shop by S. M. Shariar Raka. ShopNest is made up; products and prices are samples.</div>
+<header class="hd"><div class="wrap hdi"><a class="logo" href="#" data-go="home"><i>◆</i>ShopNest</a>
+<label class="sb"><span>⌕</span><input id="q" placeholder="Search products, brands and more" autocomplete="off"></label>
+<div class="ha"><button class="ib" data-go="wish" aria-label="Wishlist">♡<em id="wc">0</em></button><button class="ib" data-go="cart" aria-label="Cart">🛒<em id="cc">0</em></button></div></div></header>
+<main class="wrap">
+<section id="v-home" class="view on">
+ <div class="hero"><div class="ht"><small>YEAR END SALE · SAMPLE</small><h1>Up to <span>40% off</span> on top picks</h1><p>Free delivery inside Dhaka on orders over ৳1,500.</p><button class="btn" data-cat="All">Shop now</button></div><img src="img/hero.jpg" alt="Shopper with bags"></div>
+ <div class="cats" id="cats"></div>
+ <div class="flash"><div><b>⚡ Flash sale</b><span>Ends in <i id="cd">05:59:59</i></span></div><button class="lnk" data-cat="All">See all →</button></div>
+ <div class="row" id="flash"></div>
+ <div class="sh"><h2 id="gt">Just for you</h2><span id="gn"></span></div>
+ <div class="grid" id="grid"></div>
+ <div class="trust"><div><i>🚚</i><b>Fast delivery</b><span>1 to 3 days in Dhaka</span></div><div><i>💵</i><b>Cash on delivery</b><span>Pay when it arrives</span></div><div><i>↺</i><b>Easy returns</b><span>7 days to change your mind</span></div><div><i>📱</i><b>bKash accepted</b><span>Or pay cash</span></div></div>
+</section>
+<section id="v-item" class="view"></section>
+<section id="v-cart" class="view"><h2 class="pt">Your cart</h2><div class="two"><div id="lines"></div><div class="sum"><h3>Order summary</h3><div><span>Subtotal</span><b id="s1"></b></div><div><span>Delivery</span><b id="s2"></b></div><div class="tot"><span>Total</span><b id="s3"></b></div><button class="btn wide" id="tock">Checkout</button></div></div></section>
+<section id="v-check" class="view"><h2 class="pt">Checkout</h2><div class="two"><form id="cf" autocomplete="off">
+ <label>Full name<input id="cn"></label><label>Phone<input id="cp" type="tel" placeholder="01XXXXXXXXX"></label>
+ <label class="full">Address<textarea id="ca" rows="2" placeholder="House, road, area"></textarea></label>
+ <label>Area<select id="cz"><option value="60">Inside Dhaka (৳60)</option><option value="120">Outside Dhaka (৳120)</option></select></label>
+ <div class="full pays"><button type="button" class="pm on" data-p="Cash on delivery">💵 Cash on delivery</button><button type="button" class="pm" data-p="bKash">📱 bKash</button></div>
+ <p class="full note" id="bnote" hidden>With bKash, the shop sends you its number after you order. This demo takes no payment.</p>
+</form><div class="sum"><h3>Total to pay</h3><div><span>Items</span><b id="k1"></b></div><div><span>Delivery</span><b id="k2"></b></div><div class="tot"><span>Total</span><b id="k3"></b></div><button class="btn wide" id="place">Place order</button><p class="err" id="err"></p></div></div></section>
+<section id="v-done" class="view"><div class="done"><div class="tick">✓</div><h2>Order placed!</h2><p>Thank you. The shop will call to confirm before sending.</p><div class="trk"><div class="on">Placed</div><div>Confirmed</div><div>Shipped</div><div>Delivered</div></div><pre id="msg"></pre><p class="note">In the real shop, this order goes to the owner on WhatsApp and an order sheet. This demo sends nothing.</p><button class="btn" data-go="home">Keep shopping</button></div></section>
+<section id="v-wish" class="view"><h2 class="pt">Wishlist</h2><div class="grid" id="wgrid"></div><p class="empty" id="wempty">Tap ♡ on a product to save it here.</p></section>
+</main>
+<footer class="ft"><div class="wrap fti"><div><b class="logo"><i>◆</i>ShopNest</b><p>A demo online shop. Your products, prices and logo go here.</p></div><div><small>Help</small>Delivery, returns, contact</div><div><small>Pay</small>Cash on delivery, bKash</div><div><small>Photos</small>Unsplash</div></div></footer>
+<nav class="tabs"><button class="on" data-go="home">⌂<span>Home</span></button><button data-cat="All">▦<span>Shop</span></button><button data-go="wish">♡<span>Wishlist</span></button><button data-go="cart">🛒<span>Cart</span></button></nav>
+<div class="toast" id="toast"></div>
+<script src="shop.js?v=1"></script></body></html>
