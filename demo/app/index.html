@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#1f6f63">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Book</title><meta name="description" content="Book a visit or place an order in a few taps."><link rel="stylesheet" href="app.css"></head><body>
+<div id="sample" class="sample" hidden>Demo app by S. M. Shariar Raka. Sample Smile Dental is a made-up business with sample prices.</div>
+<header><h1 id="title"></h1><button id="install" class="chip" hidden>Install app</button></header>
+<main>
+<section id="v-book" class="view on">
+ <h2 id="book-h">Book a visit</h2>
+ <ol class="stepper"><li class="on">Choose</li><li>When</li><li>You</li></ol>
+ <div class="step on" id="s1"><div id="items" class="cards"></div><div id="cart" class="cart" hidden></div><button class="btn" id="n1">Next</button></div>
+ <div class="step" id="s2"><div id="days" class="days"></div><div id="slots" class="slots"></div><label id="addr-l" hidden>Delivery address<textarea id="addr" rows="2" maxlength="200"></textarea></label><div class="row"><button class="btn ghost" data-back="1">Back</button><button class="btn" id="n2">Next</button></div></div>
+ <div class="step" id="s3"><label>Your name<input id="name" maxlength="60" autocomplete="name"></label><label>Phone<input id="phone" type="tel" maxlength="20" autocomplete="tel"></label><label>Note (optional)<textarea id="note" rows="2" maxlength="300"></textarea></label><div class="row"><button class="btn ghost" data-back="2">Back</button><button class="btn" id="n3">Send on WhatsApp</button></div></div>
+ <p class="err" role="alert" id="err"></p>
+</section>
+<section id="v-mine" class="view"><h2>My bookings</h2><p class="muted">Saved on this phone only.</p><ul id="mine" class="mine"></ul></section>
+<section id="v-info" class="view"><h2>Find us</h2><dl class="info"><dt>Phone</dt><dd id="i-phone"></dd><dt>Address</dt><dd id="i-addr"></dd><dt>Hours</dt><dd id="i-hours"></dd></dl><a class="btn" id="call">Call now</a></section>
+</main>
+<nav class="tabs"><button data-v="book" class="on">Book</button><button data-v="mine">My bookings</button><button data-v="info">Info</button></nav>
+<div id="toast" class="toast" role="status"></div>
+<script src="config.js"></script><script src="app.js"></script></body></html>
