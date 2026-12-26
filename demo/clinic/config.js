@@ -1,1 +1,0 @@
-window.SITE={"name": "Sample Smile Dental", "whatsapp": "8801000000000"};
