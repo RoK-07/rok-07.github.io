@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="robots" content="noindex">
+<title>Sample Lake Resort app</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600&display=swap">
+<style>*{margin:0;box-sizing:border-box}body{font-family:Inter,sans-serif;background:#f7f3ec;color:#1d1a16;max-width:430px;margin:auto}
+.demo{background:#14120f;color:#d8cfc0;font-size:10px;text-align:center;padding:5px}
+.top{position:relative;height:330px;background:url(pool.jpg) center/cover;color:#fff;padding:18px}
+.top:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 40%,rgba(0,0,0,.65))}
+.top *{position:relative;z-index:1}.hi{font-size:13px;opacity:.9}.t{position:absolute;bottom:38px;left:18px;right:18px}
+.t h1{font:600 34px/1.05 "Cormorant Garamond",serif}.t p{font-size:13px;opacity:.9;margin-top:6px}
+.card{margin:-22px 14px 0;background:#fff;border-radius:18px;padding:16px;box-shadow:0 12px 30px rgba(0,0,0,.1);position:relative;z-index:2}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dates div{background:#f4efe6;border-radius:12px;padding:10px 12px}.dates small{display:block;font-size:10px;letter-spacing:1.5px;color:#8a7f6e}.dates b{font-weight:600;font-size:15px}
+h2{font:600 24px "Cormorant Garamond",serif;margin:20px 16px 10px}
+.r{display:flex;gap:12px;margin:0 14px 12px;background:#fff;border-radius:16px;padding:10px;align-items:center}.r img{width:88px;height:72px;object-fit:cover;border-radius:12px}
+.r h3{font-size:15px;font-weight:600}.r p{font-size:12px;color:#6d6457;margin-top:2px}.r b{margin-left:auto;font-size:14px;color:#9a7a3f;white-space:nowrap}
+.go{display:block;margin:16px 14px 20px;background:#1d1a16;color:#fff;text-align:center;border-radius:14px;padding:16px;font-weight:600;text-decoration:none}
+nav{display:flex;justify-content:space-around;border-top:1px solid #e7dfd2;padding:10px 0 14px;font-size:11px;color:#8a7f6e}nav span:first-child{color:#1d1a16;font-weight:600}
+</style></head><body>
+<div class="demo">Demo app by S. M. Shariar Raka. Sample Lake Resort is made up, prices are samples.</div>
+<div class="top"><div class="hi">Good evening, guest</div><div class="t"><h1>Book your stay by the lake</h1><p>Sreemangal · Breakfast included</p></div></div>
+<div class="card"><div class="dates"><div><small>CHECK IN</small><b>Fri, 2 Jan</b></div><div><small>CHECK OUT</small><b>Sun, 4 Jan</b></div></div></div>
+<h2>Choose a room</h2>
+<div class="r"><img src="room1.jpg" alt="Garden room"><div><h3>Garden Room</h3><p>2 guests · garden view</p></div><b>9,500 tk</b></div>
+<div class="r"><img src="room2.jpg" alt="Pool villa"><div><h3>Pool Villa</h3><p>3 guests · pool view</p></div><b>16,000 tk</b></div>
+<a class="go" href="#">Continue · 2 nights</a>
+<nav><span>Book</span><span>My stays</span><span>Offers</span><span>Profile</span></nav>
+</body></html>
