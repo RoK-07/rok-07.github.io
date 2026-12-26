@@ -3,13 +3,14 @@
 <meta name="robots" content="noindex"><meta name="theme-color" content="#16110d">
 <title>Sample Food Rider</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="app.css?v=1"></head><body>
+<link rel="stylesheet" href="app.css?v=1798282941"></head><body>
 <div class="demo">Demo app by S. M. Shariar Raka. Sample Food Rider is a made-up business with sample prices.</div>
+<div class="splash" id="splash"><div class="lg"><i>🛵</i><b>Sample Food Rider</b><span>Hot food, fast</span></div></div>
 <div class="app">
 <section id="v-home" class="view on">
  <header class="hd"><div><small>Deliver to</small><b>Uposhohor, Rajshahi ▾</b></div><button class="cartbtn" id="hcart" aria-label="Cart">🛍<i id="hcount">0</i></button></header>
  <div class="hello"><h1>Hungry? <span>Hot food</span> in 30 minutes.</h1></div>
- <div class="search">⌕ <span>Search biryani, burger, pizza…</span></div>
+ <button class="search" data-go="search">⌕ <span>Search biryani, burger, pizza…</span></button>
  <div class="promo"><img src="img/hero.jpg" alt=""><div><small>TODAY ONLY · SAMPLE</small><b>Free delivery on orders over ৳500</b><span>Order before 10 PM</span></div></div>
  <div class="chips" id="chips"></div>
  <div class="sh"><h2>Popular now</h2><span id="cnt"></span></div>
@@ -34,8 +35,32 @@
  <div class="msg"><small>Message sent to the restaurant (demo)</small><pre id="msg"></pre><p>In the real app this goes to the owner on WhatsApp or the owner page. This demo sends nothing.</p></div>
  <button class="cta ghost" data-go="home">Back to menu</button>
 </section>
+<section id="v-search" class="view">
+ <header class="bar"><button class="back" data-go="home">←</button><h2>Search</h2><span></span></header>
+ <input id="q" class="sq" placeholder="Try biryani, burger, shake" autocomplete="off">
+ <div class="recent"><small>Popular searches</small><div id="tags"></div></div>
+ <div class="grid" id="sgrid"></div>
+</section>
+<section id="v-offers" class="view">
+ <header class="bar"><span></span><h2>Offers</h2><span></span></header>
+ <div class="offer o1"><img src="img/pizza.jpg" alt=""><div><small>WEEKEND · SAMPLE</small><b>Buy 1 pizza, get fries free</b><span>Fri and Sat, all day</span><button data-cat="Fast food">Order now</button></div></div>
+ <div class="offer o2"><img src="img/kacchi.jpg" alt=""><div><small>FAMILY PACK · SAMPLE</small><b>4 kacchi for ৳1,150</b><span>Save ৳130 on a family dinner</span><button data-cat="Biryani">Order now</button></div></div>
+ <div class="offer o3"><img src="img/shake.jpg" alt=""><div><small>HAPPY HOUR · SAMPLE</small><b>20% off all shakes</b><span>Every day, 3 to 6 PM</span><button data-cat="Drinks">Order now</button></div></div>
+ <div class="code"><div><small>Your code</small><b>WELCOME50</b><span>৳50 off your first order (sample)</span></div><button id="copy">Copy</button></div>
+</section>
+<section id="v-profile" class="view">
+ <header class="bar"><span></span><h2>Profile</h2><span></span></header>
+ <div class="pf"><div class="av">G</div><div><b>Guest user</b><span>Sample account · Rajshahi</span></div></div>
+ <div class="stats3"><div><b id="st-o">0</b><span>orders</span></div><div><b id="st-f">0</b><span>favourites</span></div><div><b>৳0</b><span>wallet</span></div></div>
+ <h3 class="h3">Favourites</h3><div class="grid" id="fgrid"></div><p class="empty sm" id="fempty">Tap ♡ on any dish to save it here.</p>
+ <h3 class="h3">Saved addresses</h3>
+ <div class="rowc"><i>⌂</i><div><b>Home</b><span>Uposhohor, Rajshahi (sample)</span></div></div>
+ <div class="rowc"><i>▣</i><div><b>Office</b><span>Shaheb Bazar, Rajshahi (sample)</span></div></div>
+ <h3 class="h3">Past orders</h3><div id="hist"><p class="empty sm">No orders yet.</p></div>
+ <div class="rowc"><i>?</i><div><b>Help and support</b><span>Call or message the restaurant</span></div></div>
+</section>
 <div class="cartbar" id="cartbar" hidden><span id="cb-n"></span><b id="cb-t"></b><button id="cb-go">View cart →</button></div>
-<nav class="tabs"><button class="on" data-go="home">⌂<span>Home</span></button><button data-go="cart">🛍<span>Cart</span></button><button data-go="track">◷<span>Orders</span></button></nav>
+<nav class="tabs"><button class="on" data-go="home">⌂<span>Home</span></button><button data-go="search">⌕<span>Search</span></button><button data-go="offers">%<span>Offers</span></button><button data-go="track">◷<span>Orders</span></button><button data-go="profile">☺<span>Profile</span></button></nav>
 </div>
 <div class="toast" id="toast"></div>
-<script src="app.js?v=1"></script></body></html>
+<script src="app.js?v=1798282941"></script></body></html>

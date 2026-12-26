@@ -52,3 +52,12 @@ $('#install').addEventListener('click',async()=>{if(!ev)return;ev.prompt();await
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const t=document.querySelector('.tabs button[data-v="'+b.dataset.go+'"]');if(t){t.click();scrollTo({top:0,behavior:'smooth'})}}));
+
+(()=>{const T=[{img:'clean',t:'45 min',x:'A full check of teeth and gums, then a gentle clean and polish. Good every six months.',s:['Quick chat about any pain or worries','Check-up with a small mirror and light','Cleaning, polish and simple tips for home']},
+{img:'fill',t:'30 min',x:'A small hole is cleaned and filled with a tooth-coloured filling, so nobody can tell.',s:['Numbing gel, then a small injection if needed','The decay is cleaned out','Tooth-coloured filling, shaped and polished']},
+{img:'canal',t:'2 visits',x:'Saves a badly hurt tooth instead of pulling it. Done in two calm visits.',s:['X-ray and numbing','The inside of the tooth is cleaned and sealed','Second visit: final filling or cap']},
+{img:'white',t:'1 hour',x:'Brightens teeth by a few shades in one visit, with care for sensitive teeth.',s:['Shade check and gum protection','Whitening gel in short rounds','Before and after shade, plus aftercare tips']}];
+const q=s=>document.querySelector(s);let cur=0;const show=v=>{const t=document.querySelector('.tabs button[data-v="'+v+'"]');if(t)t.click();else{document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v))}scrollTo(0,0)};
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.t;const it=window.APP.items[cur],d=T[cur];q('#d-img').src='img/'+d.img+'.jpg';q('#d-name').textContent=it.name;q('#d-price').textContent=it.price.toLocaleString('en-IN')+' '+window.APP.currency;q('#d-time').textContent=d.t;q('#d-text').textContent=d.x;const ol=q('#d-steps');ol.replaceChildren(...d.s.map(x=>{const li=document.createElement('li');li.textContent=x;return li}));show('detail')}));
+q('#d-book').addEventListener('click',()=>{show('book');const c=document.querySelectorAll('#items .card')[cur];if(c)c.click()});
+document.querySelectorAll('.dback').forEach(b=>b.addEventListener('click',()=>show('home')));})();

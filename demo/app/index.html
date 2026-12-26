@@ -2,8 +2,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#1f6f63">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png">
-<title>Smile Dental</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"><meta name="description" content="Book a visit or place an order in a few taps."><link rel="stylesheet" href="app.css?v=1798282647"><link rel="stylesheet" href="../fx.css?v=1798282647"></head><body>
-<div id="sample" class="sample" hidden>Demo app by S. M. Shariar Raka. Sample Smile Dental is a made-up business with sample prices.</div>
+<title>Smile Dental</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"><meta name="description" content="Book a visit or place an order in a few taps."><link rel="stylesheet" href="app.css?v=1798282941"><link rel="stylesheet" href="../fx.css?v=1798282941"></head><body>
+<div class="splash" id="splash"><div><i>✦</i><b>Smile Dental</b><span>Gentle care, clear prices</span></div></div><div id="sample" class="sample" hidden>Demo app by S. M. Shariar Raka. Sample Smile Dental is a made-up business with sample prices.</div>
 <header><h1 id="title"></h1><button id="install" class="chip" hidden>Install app</button></header>
 <main>
 <section id="v-home" class="view on">
@@ -11,17 +11,23 @@
  <div class="quick"><div><b>4.9</b><span>sample rating</span></div><div><b>15 min</b><span>average wait</span></div><div><b>14 days</b><span>to book ahead</span></div></div>
  <div class="sh"><h3>Treatments</h3><button class="lnk" data-go="book">See all</button></div>
  <div class="tr">
-  <button class="tc" data-go="book"><img src="img/clean.jpg" alt=""><b>Check-up and cleaning</b><span>1,500 tk · 45 min</span></button>
-  <button class="tc" data-go="book"><img src="img/fill.jpg" alt=""><b>Filling</b><span>2,000 tk · 30 min</span></button>
-  <button class="tc" data-go="book"><img src="img/canal.jpg" alt=""><b>Root canal</b><span>8,000 tk · 2 visits</span></button>
-  <button class="tc" data-go="book"><img src="img/white.jpg" alt=""><b>Teeth whitening</b><span>6,000 tk · 1 hour</span></button>
+  <button class="tc" data-t="0"><img src="img/clean.jpg" alt=""><b>Check-up and cleaning</b><span>1,500 tk · 45 min</span></button>
+  <button class="tc" data-t="1"><img src="img/fill.jpg" alt=""><b>Filling</b><span>2,000 tk · 30 min</span></button>
+  <button class="tc" data-t="2"><img src="img/canal.jpg" alt=""><b>Root canal</b><span>8,000 tk · 2 visits</span></button>
+  <button class="tc" data-t="3"><img src="img/white.jpg" alt=""><b>Teeth whitening</b><span>6,000 tk · 1 hour</span></button>
  </div>
+ <h3 class="h3">Inside the clinic</h3>
+ <div class="tour"><div><img src="img/hero.jpg" alt="Treatment room"><span>Treatment room</span></div><div><img src="img/room.jpg" alt="Dental chair"><span>Modern chairs</span></div><div><img src="img/team.jpg" alt="Team member"><span>Friendly team</span></div></div>
  <h3 class="h3">Why patients come back</h3>
  <div class="why"><div><i>✓</i><b>Price first</b><span>You know the cost before treatment starts.</span></div><div><i>◷</i><b>On time</b><span>Book a slot and walk straight in.</span></div><div><i>✎</i><b>Written plan</b><span>Every visit ends with a short plan on paper.</span></div></div>
  <div class="team"><img src="img/team.jpg" alt="Smiling clinic team member"><div><small>OUR TEAM</small><b>Friendly, gentle and clear</b><span>Questions are welcome. Nothing is done without your OK.</span></div></div>
  <button class="btn wide" data-go="book">Book your visit</button>
  <p class="muted credit">Photos: Unsplash</p>
 </section>
+<section id="v-detail" class="view"><div class="dimg"><img id="d-img" src="img/clean.jpg" alt=""><button class="dback" data-go="home">←</button></div>
+ <h2 id="d-name"></h2><div class="dmeta"><span id="d-price"></span><span id="d-time"></span></div><p class="dtx" id="d-text"></p>
+ <h3 class="h3">What happens</h3><ol class="dsteps" id="d-steps"></ol>
+ <button class="btn wide" id="d-book">Book this treatment</button></section>
 <section id="v-book" class="view">
  <h2 id="book-h">Book a visit</h2>
  <ol class="stepper"><li class="on">Choose</li><li>When</li><li>You</li></ol>
@@ -35,4 +41,4 @@
 </main>
 <nav class="tabs"><button data-v="home" class="on">Home</button><button data-v="book">Book</button><button data-v="mine">My bookings</button><button data-v="info">Info</button></nav>
 <div id="toast" class="toast" role="status"></div>
-<script src="config.js?v=1798282647"></script><script src="app.js?v=1798282647"></script><script src="../fx.js?v=1798282647"></script></body></html>
+<script src="config.js?v=1798282941"></script><script src="app.js?v=1798282941"></script><script src="../fx.js?v=1798282941"></script></body></html>
