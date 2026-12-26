@@ -51,3 +51,4 @@ let ev;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('#in
 $('#install').addEventListener('click',async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;$('#install').hidden=true});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const t=document.querySelector('.tabs button[data-v="'+b.dataset.go+'"]');if(t){t.click();scrollTo({top:0,behavior:'smooth'})}}));

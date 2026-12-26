@@ -1,12 +1,28 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#1f6f63">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png">
-<title>Book</title><meta name="description" content="Book a visit or place an order in a few taps."><link rel="stylesheet" href="app.css?v=1798276650"><link rel="stylesheet" href="../fx.css?v=1798276650"></head><body>
+<title>Smile Dental</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"><meta name="description" content="Book a visit or place an order in a few taps."><link rel="stylesheet" href="app.css?v=1798282647"><link rel="stylesheet" href="../fx.css?v=1798282647"></head><body>
 <div id="sample" class="sample" hidden>Demo app by S. M. Shariar Raka. Sample Smile Dental is a made-up business with sample prices.</div>
 <header><h1 id="title"></h1><button id="install" class="chip" hidden>Install app</button></header>
 <main>
-<section id="v-book" class="view on">
+<section id="v-home" class="view on">
+ <div class="hero"><img src="img/hero.jpg" alt="Bright dental clinic room"><div class="hov"><span class="pill">Open today · 10 AM to 9 PM</span><h2>A calm visit, a clear price.</h2><p>Check-ups and treatment in Dhanmondi, with the price told before you sit down.</p><button class="btn light" data-go="book">Book a visit</button></div></div>
+ <div class="quick"><div><b>4.9</b><span>sample rating</span></div><div><b>15 min</b><span>average wait</span></div><div><b>14 days</b><span>to book ahead</span></div></div>
+ <div class="sh"><h3>Treatments</h3><button class="lnk" data-go="book">See all</button></div>
+ <div class="tr">
+  <button class="tc" data-go="book"><img src="img/clean.jpg" alt=""><b>Check-up and cleaning</b><span>1,500 tk · 45 min</span></button>
+  <button class="tc" data-go="book"><img src="img/fill.jpg" alt=""><b>Filling</b><span>2,000 tk · 30 min</span></button>
+  <button class="tc" data-go="book"><img src="img/canal.jpg" alt=""><b>Root canal</b><span>8,000 tk · 2 visits</span></button>
+  <button class="tc" data-go="book"><img src="img/white.jpg" alt=""><b>Teeth whitening</b><span>6,000 tk · 1 hour</span></button>
+ </div>
+ <h3 class="h3">Why patients come back</h3>
+ <div class="why"><div><i>✓</i><b>Price first</b><span>You know the cost before treatment starts.</span></div><div><i>◷</i><b>On time</b><span>Book a slot and walk straight in.</span></div><div><i>✎</i><b>Written plan</b><span>Every visit ends with a short plan on paper.</span></div></div>
+ <div class="team"><img src="img/team.jpg" alt="Smiling clinic team member"><div><small>OUR TEAM</small><b>Friendly, gentle and clear</b><span>Questions are welcome. Nothing is done without your OK.</span></div></div>
+ <button class="btn wide" data-go="book">Book your visit</button>
+ <p class="muted credit">Photos: Unsplash</p>
+</section>
+<section id="v-book" class="view">
  <h2 id="book-h">Book a visit</h2>
  <ol class="stepper"><li class="on">Choose</li><li>When</li><li>You</li></ol>
  <div class="step on" id="s1"><div id="items" class="cards"></div><div id="cart" class="cart" hidden></div><button class="btn" id="n1">Next</button></div>
@@ -17,6 +33,6 @@
 <section id="v-mine" class="view"><h2>My bookings</h2><p class="muted">Saved on this phone only.</p><ul id="mine" class="mine"></ul></section>
 <section id="v-info" class="view"><h2>Find us</h2><dl class="info"><dt>Phone</dt><dd id="i-phone"></dd><dt>Address</dt><dd id="i-addr"></dd><dt>Hours</dt><dd id="i-hours"></dd></dl><a class="btn" id="call">Call now</a></section>
 </main>
-<nav class="tabs"><button data-v="book" class="on">Book</button><button data-v="mine">My bookings</button><button data-v="info">Info</button></nav>
+<nav class="tabs"><button data-v="home" class="on">Home</button><button data-v="book">Book</button><button data-v="mine">My bookings</button><button data-v="info">Info</button></nav>
 <div id="toast" class="toast" role="status"></div>
-<script src="config.js?v=1798276650"></script><script src="app.js?v=1798276650"></script><script src="../fx.js?v=1798276650"></script></body></html>
+<script src="config.js?v=1798282647"></script><script src="app.js?v=1798282647"></script><script src="../fx.js?v=1798282647"></script></body></html>
