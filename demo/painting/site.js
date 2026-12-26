@@ -1,6 +1,6 @@
 (()=>{const $=i=>document.getElementById(i),$$=q=>[...document.querySelectorAll(q)];
-const mb=$('mb'),ln=$('ln');mb.addEventListener('click',()=>{const o=!ln.classList.contains('op');ln.classList.toggle('op',o);mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
-const top=document.querySelector('.top');if(document.body.classList.contains('home')){const f=()=>top.classList.toggle('sc',scrollY>80);addEventListener('scroll',f,{passive:true});f()}
+const mb=$('mb'),ln=$('ln');mb.addEventListener('click',()=>{const o=!ln.classList.contains('op');ln.classList.toggle('op',o);mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';document.body.classList.toggle('mo',o)});
+const top=document.querySelector('.top');if(document.body.classList.contains('home')){const f=()=>top.classList.toggle('scr',scrollY>80);addEventListener('scroll',f,{passive:true});f()}
 const N={'#c8a97e':'Sand','#7d9a8c':'Sage','#4f6d8f':'Harbour blue','#b46a55':'Terracotta','#e8e2d6':'Chalk'};
 $$('#sw button').forEach(b=>b.addEventListener('click',()=>{$$('#sw button').forEach(x=>x.classList.toggle('on',x===b));$('tint').style.background=b.dataset.c;$('swn').textContent=N[b.dataset.c]}));
 $$('#flt button').forEach(b=>b.addEventListener('click',()=>{$$('#flt button').forEach(x=>x.classList.toggle('on',x===b));$$('.wk').forEach(w=>w.classList.toggle('hide',b.dataset.f!=='all'&&w.dataset.k!==b.dataset.f))}));
