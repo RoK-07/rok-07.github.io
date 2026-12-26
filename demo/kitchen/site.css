@@ -29,7 +29,7 @@ footer{background:var(--red);color:#fff;padding-block:clamp(56px,8vw,110px);over
 dialog{border:0;border-radius:24px;padding:32px;max-width:min(440px,90vw);color:var(--ink);font:inherit}dialog::backdrop{background:#26120ab0}dialog[open]{animation:fade .35s}dialog p{margin:12px 0 22px}
 @media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr);padding-top:26px;min-height:0}.hero svg{max-width:520px;margin:auto}.dish{grid-template-columns:repeat(2,minmax(0,1fr))}.calc .w,.f{grid-template-columns:minmax(0,1fr)}.how ol{grid-template-columns:minmax(0,1fr);gap:26px}.how li{padding:0 0 0 46px}.how li::after{left:11px;top:26px;width:4px;height:calc(100% + 0px);right:auto;transform:scaleY(0)}}
 @media(max-width:480px){nav>div{gap:12px}}@media(max-width:420px){.dish h3{font-size:22px}.dish p{font-size:15px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#lid{transform:translate(74px,-96px) rotate(24deg)}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{animation-iteration-count:1!important}#lid{transform:translate(74px,-96px) rotate(24deg)}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 /* shared: menu, page heads, forms, dialogs, page change */
 #mb{display:none;width:48px;height:48px;border:0;background:none;padding:12px 10px;cursor:pointer;color:inherit}#mb i{display:block;height:4px;border-radius:2px;background:currentColor;margin:5px 0;transition:transform .35s,opacity .2s}
 #mb[aria-expanded=true] i:nth-child(1){transform:translateY(9px) rotate(45deg)}#mb[aria-expanded=true] i:nth-child(2){opacity:0}#mb[aria-expanded=true] i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}

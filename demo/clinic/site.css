@@ -69,4 +69,4 @@ footer .w{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
  .steps{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}
  .fab{display:inline-flex}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.clip{clip-path:none}}
+@media (prefers-reduced-motion:reduce){*{animation-iteration-count:1!important}.rv{opacity:1;transform:none}.clip{clip-path:none}}

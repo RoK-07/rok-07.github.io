@@ -1,0 +1,22 @@
+/* Shared motion layer for the demo sites */
+:root{--fx-ease:cubic-bezier(.22,1,.36,1)}
+html.fxjs .fx{opacity:0;transform:translateY(28px);transition:opacity .9s var(--fx-ease),transform .9s var(--fx-ease)}
+html.fxjs .fx.fx-l{transform:translateX(-36px)}html.fxjs .fx.fx-r{transform:translateX(36px)}html.fxjs .fx.fx-z{transform:scale(.94)}
+html.fxjs .fx.fx-in{opacity:1;transform:none}
+.fx-w{display:inline-block;opacity:0;transform:translateY(.55em) rotate(2deg);animation:fxWord .9s var(--fx-ease) forwards}
+@keyframes fxWord{to{opacity:1;transform:none}}
+@keyframes fxUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fxFade{from{opacity:0}to{opacity:1}}
+@keyframes fxZoom{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes fxShine{from{left:-60%}to{left:130%}}
+.fx-up{opacity:0;animation:fxUp .9s var(--fx-ease) forwards}
+/* buttons */
+.fx-btn{position:relative;overflow:hidden;transition:transform .25s var(--fx-ease),box-shadow .25s,filter .25s;-webkit-tap-highlight-color:transparent}
+.fx-btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none}
+.fx-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.fx-btn:hover:after{animation:fxShine .8s ease}
+.fx-btn:active{transform:translateY(0) scale(.97)}
+.fx-btn.fx-cta:after{animation:fxShine 1.1s ease 1.6s,fxShine 1.1s ease 6s}
+/* images */
+.fx-img{overflow:hidden}.fx-img img{transition:transform 1.1s var(--fx-ease)}.fx-img:hover img{transform:scale(1.06)}
+@media (prefers-reduced-motion:reduce){html.fxjs .fx{transform:none!important;transition:opacity .6s ease}.fx-w{transform:none;animation:fxFade .6s forwards}.fx-btn:after{display:none}}

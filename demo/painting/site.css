@@ -20,7 +20,7 @@ footer{background:color-mix(in srgb,var(--c),#fff 45%);padding-block:clamp(56px,
 .js .rv{opacity:0;transform:translateY(36px)}.js .rv.in{opacity:1;transform:none;transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
 dialog{border:0;border-radius:12px;padding:32px;max-width:min(440px,90vw);color:var(--ink);font:inherit}dialog::backdrop{background:#14211fb0}dialog p{margin:12px 0 22px}
 @media(max-width:480px){nav>div{gap:12px}}@media(max-width:860px){.sv,.es .w,.f{grid-template-columns:minmax(0,1fr)}.sv article{min-height:220px}.scene{margin-top:0;left:50%;transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{animation-iteration-count:1!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 /* shared: menu, page heads, forms, dialogs, page change */
 #mb{display:none;width:48px;height:48px;border:0;background:none;padding:12px 10px;cursor:pointer;color:inherit}#mb i{display:block;height:4px;border-radius:2px;background:currentColor;margin:5px 0;transition:transform .35s,opacity .2s}
 #mb[aria-expanded=true] i:nth-child(1){transform:translateY(9px) rotate(45deg)}#mb[aria-expanded=true] i:nth-child(2){opacity:0}#mb[aria-expanded=true] i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
