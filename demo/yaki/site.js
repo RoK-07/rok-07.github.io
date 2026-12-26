@@ -1,0 +1,8 @@
+(()=>{const $=i=>document.getElementById(i);
+const mb=$('mb'),ln=$('ln');if(mb){mb.addEventListener('click',()=>{const o=!ln.classList.contains('op');ln.classList.toggle('op',o);mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';document.body.classList.toggle('mo',o)});ln.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{ln.classList.remove('op');mb.setAttribute('aria-expanded',false);document.body.style.overflow=''}))}
+const top=document.querySelector('.top');if(document.body.classList.contains('home')){const f=()=>top.classList.toggle('sc',scrollY>80);addEventListener('scroll',f,{passive:true});f()}
+const cp=$('cp'),cg=$('cg');if(cp){const u=()=>{$('cgo').textContent=cg.value;$('ct').textContent='৳'+(cp.value*cg.value).toLocaleString('en-IN')};cp.addEventListener('change',u);cg.addEventListener('input',u);u()}
+})();
+(()=>{const $$=q=>[...document.querySelectorAll(q)],$=i=>document.getElementById(i);
+$$('#flt button').forEach(b=>b.addEventListener('click',()=>{$$('#flt button').forEach(x=>x.classList.toggle('on',x===b));$$('.dish').forEach(d=>d.classList.toggle('hide',b.dataset.f!=='all'&&d.dataset.k!==b.dataset.f))}));
+const of=$('of');if(of&&$('oc')){const u=()=>{const v=i=>$(i).value.trim();$('om').textContent=`Hello Yaki,\nI would like to book a table.\n${v('on')?'Name: '+v('on')+'\n':''}${v('op')?'Phone: '+v('op')+'\n':''}${v('od')?'Date: '+v('od')+'\n':''}Time: ${v('ot')}\nGuests: ${v('og')}\nOccasion: ${v('oc')}${v('ox')?'\nNote: '+v('ox'):''}`};of.addEventListener('input',u);u();$('ob').addEventListener('click',()=>{$('ob').textContent='Concept only, nothing was sent'})}})();
