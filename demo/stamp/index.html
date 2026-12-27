@@ -50,6 +50,13 @@ table{width:100%;border-collapse:collapse;background:var(--card);border:1px soli
 th,td{text-align:left;vertical-align:top;padding:14px 16px;border-top:1px solid var(--line)}
 th{width:32%}
 footer{padding-top:20px;padding-bottom:36px;color:var(--mute);border-top:1px solid var(--line)}
+.paper{position:relative;overflow:hidden}
+#tool{position:absolute;pointer-events:none;visibility:hidden;border-radius:7px;background:linear-gradient(100deg,#b9783f,#d79a5c 35%,#a9672f);box-shadow:0 26px 34px #1c243059,inset 0 -10px 0 #0003}
+#tool::before{content:"";position:absolute;left:50%;bottom:calc(100% - 4px);width:34%;max-width:74px;height:130px;translate:-50% 0;border-radius:40px 40px 10px 10px;background:linear-gradient(100deg,#a9672f,#dda366 40%,#8f5425)}
+#tool::after{content:"";position:absolute;inset:auto 0 -5px;height:8px;border-radius:0 0 5px 5px;background:var(--ink)}
+#tool.round{border-radius:50%;box-shadow:0 26px 34px #1c243059,0 5px 0 var(--ink),inset 0 -10px 0 #0003}#tool.round::after{display:none}
+#tool.plastic{background:linear-gradient(100deg,#2b3442,#4a5669 35%,#1f2733)}#tool.plastic::before{background:linear-gradient(100deg,#1f2733,#56647a 40%,#161c25)}
+.opts span,button{transition:box-shadow .2s,border-color .2s,transform .15s}.opts input:active+span,button:active{transform:scale(.96)}
 [hidden]{display:none!important}
 @media(max-width:800px){.desk{grid-template-columns:minmax(0,1fr)}.pad{top:0;z-index:2;margin:0 -20px;border-radius:0;border-width:1px 0}.paper{height:190px;padding:16px}}
 @media(max-width:460px){.two{grid-template-columns:1fr}header nav a:first-child{display:none}th,td{display:block;width:100%}td{border-top:0;padding-top:0}}
@@ -63,7 +70,7 @@ footer{padding-top:20px;padding-bottom:36px;color:var(--mute);border-top:1px sol
 <p class="lead">Add your text, logo or signature. The print updates as you type, then goes with your quote request.</p>
 <div class="desk" id="design">
   <div class="pad">
-    <div class="paper"><svg id="stamp" role="img" aria-label="Stamp preview"></svg></div>
+    <div class="paper"><svg id="stamp" role="img" aria-label="Stamp preview"></svg><div id="tool" aria-hidden="true"></div></div>
     <div class="cap"><span id="spec" aria-live="polite"></span><button type="button" id="save">Save image</button></div>
   </div>
   <form id="f" novalidate>
@@ -92,9 +99,9 @@ const dim=z=>{const r=/^R/.test(z),n=z.match(/[\d.]+/g).map(Number);return{r,w:n
 const label=z=>dim(z).r?dim(z).w+" round":z.replace("x","×");
 const full=z=>dim(z).r?dim(z).w+" mm round":label(z)+" mm";
 function radios(box,name,items,cur,text,pick,dot){box.replaceChildren(...items.map(it=>{const l=document.createElement("label"),i=document.createElement("input"),p=document.createElement("span");i.type="radio";i.name=name;i.checked=it===cur;i.onchange=()=>pick(it);if(dot){const d=document.createElement("i");d.className="dot";d.style.background=it.hex;p.append(d)}p.append(text(it));l.append(i,p);return l}))}
-function sizes(){if(!s.type.sizes.includes(s.size))s.size=s.type.sizes[0];$("note").textContent=s.type.note;radios($("sizes"),"size",s.type.sizes,s.size,label,z=>{s.size=z;draw()})}
-radios($("types"),"type",C.types,s.type,t=>t.name,t=>{s.type=t;sizes();draw()});
-radios($("inks"),"ink",C.inks,s.ink,k=>k.name,k=>{s.ink=k;tint().then(draw)},true);
+function sizes(){if(!s.type.sizes.includes(s.size))s.size=s.type.sizes[0];$("note").textContent=s.type.note;radios($("sizes"),"size",s.type.sizes,s.size,label,z=>{s.size=z;draw();press()})}
+radios($("types"),"type",C.types,s.type,t=>t.name,t=>{s.type=t;sizes();draw();press()});
+radios($("inks"),"ink",C.inks,s.ink,k=>k.name,k=>{s.ink=k;tint().then(()=>{draw();press()})},true);
 s.lines.forEach((v,i)=>{const e=document.createElement("input");e.type="text";e.value=v;e.maxLength=40;e.setAttribute("aria-label","Text line "+(i+1));e.oninput=()=>{s.lines[i]=e.value;draw()};$("lines").append(e)});
 C.types.forEach(t=>{const r=$("tbl").insertRow(),h=document.createElement("th");h.scope="row";h.textContent=t.name;r.append(h);const d=r.insertCell();d.textContent=t.note+" Sizes in mm: "+t.sizes.map(label).join(", ")+"."});
 function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||$("stamp")).append(e);return e}
@@ -123,6 +130,23 @@ function draw(){
   }
   $("spec").textContent=`${s.type.name}, ${full(s.size)}, ${s.ink.name.toLowerCase()} ink`;
 }
+// The stamp comes down, presses, and lifts to show the print.
+let playing=[];
+function press(){
+  playing.forEach(a=>a.cancel());playing=[];
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return Promise.resolve();
+  const v=$("stamp"),t=$("tool"),d=dim(s.size),box=v.getBoundingClientRect(),pad=v.parentNode.getBoundingClientRect(),k=Math.min(box.width/d.w,box.height/d.h),w=d.w*k+14,h=d.h*k+14;
+  Object.assign(t.style,{width:w+"px",height:h+"px",left:box.left-pad.left+box.width/2-w/2+"px",top:box.top-pad.top+box.height/2-h/2+"px"});
+  t.style.setProperty("--ink",s.ink.hex);t.className=(d.r?"round ":"")+(s.type.id==="rubber"?"":"plastic");
+  const up="translateY(-"+(pad.height+170)+"px) rotate(-7deg)",o={duration:1150,easing:"linear"};
+  playing=[
+    t.animate([{visibility:"visible",transform:up,easing:"cubic-bezier(.5,0,.9,.6)"},{visibility:"visible",transform:"none",offset:.36,easing:"ease-out"},{visibility:"visible",transform:"scale(.975,.94)",offset:.44},{visibility:"visible",transform:"none",offset:.56,easing:"cubic-bezier(.5,0,.8,.4)"},{visibility:"visible",transform:up}],o),
+    v.animate([{opacity:0,offset:0},{opacity:0,offset:.4},{opacity:1,offset:.42},{opacity:1,offset:1}],o),
+    v.animate([{filter:"contrast(1.5) saturate(1.5)",transform:"scale(1.012)"},{filter:"none",transform:"none"}],{delay:620,duration:900,easing:"ease-out"}),
+    v.parentNode.animate([{transform:"none"},{transform:"translateY(5px)"},{transform:"translateY(-2px)"},{transform:"none"}],{delay:410,duration:260})
+  ];
+  return playing[0].finished.catch(()=>{});
+}
 // Turn a picture into a single ink colour: dark areas print, light areas stay clear.
 function inkify(src){const m=Math.min(1,600/Math.max(src.width,src.height)),c=document.createElement("canvas");c.width=Math.max(1,src.width*m|0);c.height=Math.max(1,src.height*m|0);const g=c.getContext("2d");g.drawImage(src,0,0,c.width,c.height);const p=g.getImageData(0,0,c.width,c.height),a=p.data,n=parseInt(s.ink.hex.slice(1),16);let x0=c.width,y0=c.height,x1=-1,y1=-1;for(let i=0;i<a.length;i+=4){const l=(a[i]*.3+a[i+1]*.59+a[i+2]*.11),o=a[i+3]*Math.min(1,Math.max(0,(215-l)/110));a[i]=n>>16;a[i+1]=n>>8&255;a[i+2]=n&255;a[i+3]=o;if(o>25){const q=i/4,x=q%c.width,y=q/c.width|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}if(x1<0)return null;g.putImageData(p,0,0);const t=document.createElement("canvas");t.width=x1-x0+1;t.height=y1-y0+1;t.getContext("2d").drawImage(c,-x0,-y0);return t.toDataURL("image/png")}
 async function tint(){for(const k of["logo","sig"])if(s[k])s[k].url=inkify(s[k].src)}
@@ -147,7 +171,7 @@ $("f").onsubmit=async e=>{e.preventDefault();const n=$("who").value.trim(),p=$("
   const mail=e.submitter&&e.submitter.value==="mail",body=["Hello, I would like a quote for this stamp.","","Type: "+s.type.name,"Size: "+full(s.size),"Ink: "+s.ink.name,...s.lines.filter(t=>t.trim()).map((t,i)=>"Text "+(i+1)+": "+t.trim()),"Logo: "+(s.logo?"yes":"no"),"Signature: "+(s.sig?"yes":"no"),"Quantity: "+q,"","Name: "+n,"Phone: "+p,"","The design image is attached."].join("\n");
   const url=mail?`mailto:${C.email}?subject=${encodeURIComponent("Stamp quote request")}&body=${encodeURIComponent(body)}`:`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(body)}`;
   window.lastQuote=url;if(mail)location.href=url;else window.open(url,"_blank","noopener");await save();say("Your request is ready to send. Attach stamp-design.png to the message.")};
-sizes();draw();
+sizes();draw();setTimeout(press,350);
 </script>
 </body>
 </html>

@@ -9,7 +9,7 @@ body { margin: 0; font: 17px/1.45 "Segoe UI", Roboto, "Helvetica Neue", Arial, s
 .demo { margin: 0; padding: 8px 16px; font-size: 14px; text-align: center; color: var(--mute); border-bottom: 1px solid var(--line); }
 main { max-width: 720px; margin: auto; padding: 32px 20px 110px; }
 h1 { margin: 0; font-size: clamp(28px, 6vw, 40px); line-height: 1.1; letter-spacing: -.02em; }
-#count { margin: 6px 0 22px; color: var(--mute); }
+#count { margin: 6px 0 10px; color: var(--mute); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 input, button { font: inherit; color: inherit; min-height: 46px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); padding: 0 14px; }
 button { cursor: pointer; }
@@ -29,7 +29,17 @@ li + li { border-top: 1px solid var(--line); }
 li input[type=checkbox] { width: 22px; height: 22px; min-height: 0; margin: 0 10px 0 0; accent-color: var(--go); flex: none; }
 .name { flex: 1; min-width: 0; overflow-wrap: anywhere; padding: 6px 0; }
 .name small { display: block; color: var(--mute); font-size: 14px; }
-.done .name > span { text-decoration: line-through; color: var(--mute); }
+.name > span { background: linear-gradient(currentColor, currentColor) 0 58% / 0 2px no-repeat; transition: background-size .4s ease-out, color .4s; }
+.done .name > span { background-size: 100% 2px; color: var(--mute); }
+.track { height: 6px; margin-bottom: 22px; border-radius: 3px; background: var(--line); overflow: hidden; }
+#bar { display: block; height: 100%; background: var(--go); border-radius: 3px; transform: scaleX(0); transform-origin: left; transition: transform .7s cubic-bezier(.2, .75, .2, 1); }
+li input[type=checkbox] { transition: transform .2s; }
+li input[type=checkbox]:active { transform: scale(.8); }
+button { transition: transform .15s; }
+button:active { transform: scale(.96); }
+#toast { animation: rise .35s cubic-bezier(.2, .75, .2, 1); }
+@keyframes rise { from { opacity: 0; translate: 0 24px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 li button { border: 0; background: none; color: var(--mute); padding: 0 10px; font-size: 15px; }
 li button:hover { color: var(--text); text-decoration: underline; }
 .edit { flex: 1; display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 0; }

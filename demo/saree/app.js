@@ -5,6 +5,10 @@ const find = (id) => S.products.find((p) => p.id === id);
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
 const pic = (name, alt = "") => `<img src="img/${name}.jpg" alt="${esc(alt)}" loading="lazy">`;
 
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ease = "cubic-bezier(.2,.75,.2,1)";
+const unfurl = [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0 0)" }];
+
 let bag = [];
 try { bag = (JSON.parse(localStorage.getItem("saree-bag")) || []).filter((l) => find(l.id)); } catch {}
 const state = { fabric: "All", sort: "new", q: "" };
@@ -20,6 +24,38 @@ function totals() {
 }
 const sumHtml = () => { const t = totals(); return `<div class="sum"><span>Sarees</span><span>${money(t.items)}</span><span>Delivery</span><span>${t.delivery ? money(t.delivery) : "Free"}</span><b>Total</b><b>${money(t.all)}</b></div>`; };
 
+// ---------- Motion ----------
+// Everything is visible without these. They only add movement.
+function move(node, frames, options) {
+  return node && !calm ? node.animate(frames, { duration: 700, easing: ease, fill: "backwards", ...options }) : null;
+}
+function morph(change) {
+  if (calm || !document.startViewTransition) { change(); return Promise.resolve(); }
+  const t = document.startViewTransition(change);
+  t.ready.catch(() => {});
+  return t.finished.catch(() => {});
+}
+const seen = new IntersectionObserver((entries) => {
+  entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+    seen.unobserve(e.target);
+    move(e.target.firstElementChild, unfurl, { duration: 900, delay: i * 90 });
+    move(e.target.querySelector("img"), [{ scale: 1.18 }, { scale: 1 }], { duration: 1300, delay: i * 90 });
+  });
+});
+function flyToBag(from, done) {
+  const a = from.getBoundingClientRect(), b = $("#bag").getBoundingClientRect(), ghost = from.cloneNode(true);
+  if (calm) return done();
+  ghost.className = "ghost";
+  Object.assign(ghost.style, { left: a.left + "px", top: a.top + "px", width: a.width + "px", height: a.height + "px" });
+  document.body.append(ghost);
+  const x = b.left + b.width / 2 - a.left - a.width / 2, y = b.top + b.height / 2 - a.top - a.height / 2;
+  ghost.animate([{ transform: "none", borderRadius: "4px" }, { transform: `translate(${x * 0.55}px, ${y * 0.75 - 40}px) scale(.35) rotate(-5deg)`, offset: 0.55 }, { transform: `translate(${x}px, ${y}px) scale(.04)`, borderRadius: "50%", opacity: 0.6 }], { duration: 750, easing: "cubic-bezier(.45,0,.4,1)" }).onfinish = () => {
+    ghost.remove();
+    move($("#bag"), [{ scale: 1 }, { scale: 1.16 }, { scale: 1 }], { duration: 350 });
+    done();
+  };
+}
+
 // ---------- Shop ----------
 function shop() {
   page.innerHTML = `<div class="intro"><h1>Sarees by the fabric you love to wear</h1><p>Pick silk, cotton or georgette, then choose your colour and blouse size.</p></div>
@@ -28,16 +64,28 @@ function shop() {
     <label class="sr" for="sort">Sort by</label><select id="sort"><option value="new">Newest first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
     <div class="grid" aria-live="polite"></div>`;
   $("#sort").value = state.sort;
-  $("#sort").onchange = (e) => { state.sort = e.target.value; list(); };
-  page.querySelectorAll("[data-f]").forEach((b) => (b.onclick = () => { state.fabric = b.dataset.f; list(); }));
-  list();
+  $("#sort").onchange = (e) => { state.sort = e.target.value; shuffle(); };
+  page.querySelectorAll("[data-f]").forEach((b) => (b.onclick = () => { state.fabric = b.dataset.f; shuffle(); }));
+  list(true);
+  page.querySelectorAll(".fabrics a").forEach((a, i) => {
+    move(a, unfurl, { duration: 1100, delay: 120 + i * 150 });
+    move($("img", a), [{ scale: 1.3 }, { scale: 1 }], { duration: 1700, delay: 120 + i * 150 });
+    move($("span", a), [{ opacity: 0, translate: "0 24px" }, { opacity: 1, translate: "0 0" }], { delay: 700 + i * 150 });
+  });
 }
-function list() {
+// Cards glide to their new places when the filter or order changes.
+function shuffle() {
+  const name = (on) => page.querySelectorAll(".card").forEach((c) => (c.style.viewTransitionName = on ? "card-" + c.dataset.id : ""));
+  name(true);
+  morph(() => { list(); name(true); }).then(() => name(false));
+}
+function list(reveal) {
   page.querySelectorAll("[data-f]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.f === state.fabric));
   const q = state.q.toLowerCase();
   const out = S.products.filter((p) => (state.fabric === "All" || p.fabric === state.fabric) && [p.name, p.fabric, p.about, ...p.colours.map((c) => c.name)].join(" ").toLowerCase().includes(q));
   if (state.sort !== "new") out.sort((a, b) => (state.sort === "low" ? a.price - b.price : b.price - a.price));
-  $(".grid").innerHTML = out.map((p) => `<a class="card" href="#/saree/${p.id}"><div class="pic">${pic(p.colours[0].img[0], p.name)}</div><h2>${p.name}</h2><p>${p.fabric}${p.colours.length > 1 ? ", " + p.colours.length + " colours" : ""}</p><strong>${money(p.price)}</strong></a>`).join("") || `<p class="none">No sarees match. Try another fabric or a shorter search.</p>`;
+  $(".grid").innerHTML = out.map((p) => `<a class="card" data-id="${p.id}" href="#/saree/${p.id}"><div class="pic">${pic(p.colours[0].img[0], p.name)}</div><h2>${p.name}</h2><p>${p.fabric}${p.colours.length > 1 ? ", " + p.colours.length + " colours" : ""}</p><strong>${money(p.price)}</strong></a>`).join("") || `<p class="none">No sarees match. Try another fabric or a shorter search.</p>`;
+  if (reveal) page.querySelectorAll(".card").forEach((c) => seen.observe(c));
 }
 
 // ---------- One saree ----------
@@ -50,7 +98,12 @@ function saree(p) {
       <div class="opt"><b>Colour</b><div class="row">${p.colours.map((x, n) => `<button type="button" class="chip" data-col="${n}" aria-pressed="${x === c}"><i class="dot" style="background:${x.hex}"></i>${x.name}</button>`).join("")}</div></div>
       <div class="opt"><b>Stitched blouse size</b><div class="row">${S.blouse.map((x) => `<button type="button" class="chip" data-size="${x}" aria-pressed="${x === size}">${x}</button>`).join("")}</div></div>
       <div class="opt buy row"><div class="qty"><button type="button" data-q="-1" aria-label="One less">−</button><span aria-live="polite">${qty}</span><button type="button" data-q="1" aria-label="One more">+</button></div><button type="button" class="go">Add to bag</button></div></div></div>`;
-    const on = (sel, fn) => page.querySelectorAll(sel).forEach((b) => (b.onclick = () => { fn(b.dataset); const key = Object.entries(b.dataset)[0]; draw(); const again = $(`[data-${key[0]}="${key[1]}"]`, page); if (again) again.focus({ preventScroll: true }); }));
+    const on = (sel, fn) => page.querySelectorAll(sel).forEach((b) => (b.onclick = () => {
+      const old = $(".big img", page), key = Object.entries(b.dataset)[0];
+      fn(b.dataset); draw();
+      const now = $(".big img", page);
+      if (old.getAttribute("src") !== now.getAttribute("src") && !calm) { old.className = "under"; now.before(old); now.style.opacity = 0; now.decode().catch(() => {}).then(() => { now.style.opacity = ""; move(now, unfurl, { duration: 800 }).onfinish = () => old.remove(); }); }
+      const again = $(`[data-${key[0]}="${key[1]}"]`, page); if (again) again.focus({ preventScroll: true }); }));
     on("[data-shot]", (d) => (shot = +d.shot));
     on("[data-col]", (d) => { c = p.colours[d.col]; shot = 0; });
     on("[data-size]", (d) => (size = d.size));
@@ -58,10 +111,11 @@ function saree(p) {
     $(".go", page).onclick = () => {
       const same = bag.find((l) => l.id === p.id && l.colour === c.name && l.size === size);
       if (same) same.qty = Math.min(9, same.qty + qty); else bag.push({ id: p.id, colour: c.name, img: c.img[0], size, qty });
-      saveBag(); openBag();
+      saveBag(); flyToBag($(".big", page), openBag);
     };
   };
   draw();
+  [...$(".product", page).lastElementChild.children].forEach((n, i) => move(n, [{ opacity: 0, translate: "0 18px" }, { opacity: 1, translate: "0 0" }], { duration: 600, delay: 120 + i * 60 }));
 }
 
 // ---------- Bag ----------
@@ -73,7 +127,7 @@ function drawBag() {
 }
 function openBag() { drawBag(); if (!cartBox.open) cartBox.showModal(); }
 cartBox.onclick = (e) => { if (e.target === cartBox && e.clientX < cartBox.getBoundingClientRect().left) cartBox.close(); };
-cartBox.onclose = () => { if (location.hash === "#/checkout") route(); };
+cartBox.onclose = () => { const sum = $(".check .sum"); if (!sum) return; if (!bag.length) return checkout(); sum.outerHTML = sumHtml(); $("aside strong").textContent = bag.reduce((t, l) => t + l.qty, 0) + " in your bag"; };
 $("#bag").onclick = openBag;
 
 // ---------- Checkout ----------
@@ -108,6 +162,16 @@ function route() {
   if (kind === "fabric") $("#list").scrollIntoView(); else scrollTo(0, 0);
 }
 $("#q").oninput = (e) => { state.q = e.target.value.trim(); if (!$(".grid")) { history.replaceState(null, "", "#/"); state.fabric = "All"; shop(); } else list(); if (state.q) $("#list").scrollIntoView(); };
-addEventListener("hashchange", route);
+// The photo you tap grows into the product photo, and shrinks back when you return.
+let open = "";
+addEventListener("hashchange", () => {
+  const next = (location.hash.match(/^#\/saree\/(.+)/) || [])[1] || "";
+  const tag = (id) => { const c = id && $(`.card[data-id="${CSS.escape(id)}"] .pic`); if (c) c.style.viewTransitionName = "saree"; return c; };
+  tag(next);
+  let back;
+  morph(() => { route(); back = tag(open); }).then(() => { if (back) back.style.viewTransitionName = ""; });
+  open = next;
+});
 $(".logo").textContent = S.name;
+open = (location.hash.match(/^#\/saree\/(.+)/) || [])[1] || "";
 saveBag(); route();

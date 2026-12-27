@@ -68,6 +68,23 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
 legend { font-weight: 700; padding: 0 0 8px; }
 .err { color: #a50f22; margin: 0; }
 footer { padding: 24px clamp(16px, 4vw, 48px); border-top: 1px solid var(--line); color: var(--mute); }
+/* Motion */
+.big { position: relative; view-transition-name: saree; }
+.big img, .under { position: absolute; inset: 0; }
+.ghost { position: fixed; z-index: 20; overflow: hidden; pointer-events: none; }
+header { view-transition-name: bar; }
+::view-transition-group(bar) { z-index: 10; }
+::view-transition-group(*) { animation-duration: .55s; animation-timing-function: cubic-bezier(.2,.75,.2,1); }
+::view-transition-old(saree), ::view-transition-new(saree) { height: 100%; object-fit: cover; }
+button { transition: background-color .2s, color .2s, border-color .2s, transform .15s; }
+button:active { transform: scale(.96); }
+.card img { transition: transform .8s cubic-bezier(.2,.75,.2,1); }
+.card:hover img { transform: scale(1.05); }
+dialog { transition: transform .45s cubic-bezier(.2,.75,.2,1), display .45s allow-discrete, overlay .45s allow-discrete; transform: translateX(100%); }
+dialog[open] { transform: none; }
+dialog::backdrop { opacity: 0; transition: opacity .45s, display .45s allow-discrete, overlay .45s allow-discrete; }
+dialog[open]::backdrop { opacity: 1; }
+@starting-style { dialog[open] { transform: translateX(100%); } dialog[open]::backdrop { opacity: 0; } }
 @media (max-width: 760px) {
   .intro { display: block; } .intro p { margin-top: 10px; }
   .fabrics { gap: 6px; } .fabrics span { padding: 40px 8px 8px; font-size: 17px; }

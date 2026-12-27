@@ -38,6 +38,27 @@ function dueText(due) {
   return new Date(due + "T00:00").toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
 }
 
+// ---------- Motion ----------
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ease = "cubic-bezier(.2, .75, .2, 1)";
+
+// Rows glide from where they were, and new rows open into place.
+function places() {
+  return new Map([...document.querySelectorAll("li[data-id], h2")].map((n) => [n.dataset.id || n.textContent, n.getBoundingClientRect().top]));
+}
+function glide(before) {
+  if (calm) return;
+  document.querySelectorAll("li[data-id], h2").forEach((n) => {
+    const old = before.get(n.dataset.id || n.textContent);
+    const top = n.getBoundingClientRect().top;
+    if (old === undefined) {
+      n.animate([{ opacity: 0, transform: "translateX(-26px)" }, { opacity: 1, transform: "none" }], { duration: 480, easing: ease });
+    } else if (Math.abs(old - top) > 1) {
+      n.animate([{ transform: `translateY(${old - top}px)` }, { transform: "none" }], { duration: 480, easing: ease });
+    }
+  });
+}
+
 // ---------- Drawing ----------
 function el(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
@@ -51,7 +72,10 @@ function row(task) {
   box.setAttribute("aria-label", "Finished: " + task.title);
   box.onchange = () => {
     task.done = box.checked;
-    commit();
+    save();
+    const item = box.closest("li");
+    item.classList.toggle("done", task.done);
+    setTimeout(draw, calm ? 0 : 480); // time for the line to cross the task
   };
   const name = el("div", { className: "name" }, el("span", { textContent: task.title }));
   if (task.due) name.append(el("small", { textContent: dueText(task.due) }));
@@ -65,7 +89,9 @@ function row(task) {
   const del = el("button", { type: "button", textContent: "Delete" });
   del.setAttribute("aria-label", "Delete " + task.title);
   del.onclick = () => remove(task);
-  return el("li", { className: task.done ? "done" : "" }, box, name, edit, del);
+  const item = el("li", { className: task.done ? "done" : "" }, box, name, edit, del);
+  item.dataset.id = task.id;
+  return item;
 }
 
 function editRow(task) {
@@ -93,6 +119,7 @@ function editRow(task) {
 }
 
 function draw() {
+  const before = places();
   const today = dayKey();
   const words = $("find").value.trim().toLowerCase();
   const shown = tasks
@@ -115,6 +142,8 @@ function draw() {
   $("count").textContent = left ? left + (left === 1 ? " task left" : " tasks left") : "Nothing left to do";
   $("empty").hidden = shown.length > 0;
   $("empty").textContent = words ? "No tasks match your search." : view === "done" ? "Finished tasks will show here." : "No tasks yet. Add your first one above.";
+  $("bar").style.transform = `scaleX(${tasks.length ? (tasks.length - left) / tasks.length : 0})`;
+  glide(before);
 }
 
 function commit() {
