@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Task manager sample</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="demo">Sample website. Tasks stay in this browser only.</p>
+<main>
+  <header>
+    <h1 id="today"></h1>
+    <p id="count" aria-live="polite"></p>
+  </header>
+  <form id="add">
+    <label class="sr" for="title">New task</label>
+    <input id="title" maxlength="140" placeholder="What needs doing?" autocomplete="off" required>
+    <label class="sr" for="due">Due date</label>
+    <input id="due" type="date">
+    <button class="main">Add task</button>
+  </form>
+  <div class="tools">
+    <div class="tabs" role="group" aria-label="Show">
+      <button type="button" data-view="open" aria-pressed="true">To do</button>
+      <button type="button" data-view="done" aria-pressed="false">Finished</button>
+      <button type="button" data-view="all" aria-pressed="false">All</button>
+    </div>
+    <label class="sr" for="find">Search tasks</label>
+    <input id="find" type="search" placeholder="Search">
+  </div>
+  <div id="lists"></div>
+  <p id="empty" hidden></p>
+</main>
+<div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+<script src="app.js"></script>
+</body>
+</html>
