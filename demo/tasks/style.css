@@ -1,4 +1,4 @@
-:root { --bg: #f3f6f4; --card: #fff; --text: #17251f; --mute: #586a61; --line: #d3ddd7; --go: #0d6b4c; --late: #b3261e; }
+:root { color-scheme: light dark; --bg: #f3f6f4; --card: #fff; --text: #17251f; --mute: #586a61; --line: #d3ddd7; --go: #0d6b4c; --late: #b3261e; }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #111815; --card: #1a2420; --text: #e8f0ec; --mute: #a0b2a9; --line: #31403a; --go: #5fd0a5; --late: #ff9b91; }
   .main { color: #0b1712 !important; }
