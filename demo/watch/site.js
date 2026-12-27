@@ -12,7 +12,7 @@ const counts=()=>{const c=cart().reduce((a,l)=>a+l.q,0),s=ids('saved').length;$$
 const cbar=()=>{const c=ids('cmp'),b=$('#cmp');b.hidden=!c.length||!['home','shop','watch','saved'].includes(pg);$('span',b).textContent=c.length===1?'1 watch to compare. Add another.':c.length+' watches to compare'};
 const HT='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.800 0L12 5.700l-1-1.100a5.500 5.500 0 0 0-7.800 7.800L12 21l8.800-8.600a5.500 5.500 0 0 0 0-7.800z"/></svg>';
 const price=p=>`<span class="pz">${tk(p.p)}${p.o?` <s>${tk(p.o)}</s>`:''}</span>`;
-const card=(p,big)=>`<article class="pc" data-id="${p.id}"><a class="ph" href="watch.html?id=${p.id}"><img src="img/${p.id}-1${big?'':'-s'}.jpg" alt="${esc(p.a)}" width="560" height="700" loading="lazy">${p.stock?'':'<span class="so">Sold out</span>'}</a><button class="hb" data-save="${p.id}" aria-label="Save ${esc(p.n)}" aria-pressed="${ids('saved').includes(p.id)}">${HT}</button><h3><a href="watch.html?id=${p.id}">${esc(p.n)}</a></h3><p class="mu">${p.mm?`${p.mm} mm, ${p.mv.toLowerCase()}`:'Holds three watches'}</p><p>${price(p)}</p></article>`;
+const card=(p,big)=>`<article class="pc" data-id="${p.id}"><a class="ph" href="watch.html?id=${p.id}"><img src="img/${p.id}-1${big?'':'-s'}.jpg" alt="${esc(p.a)}" width="560" height="700" loading="lazy" decoding="async">${p.stock?'':'<span class="so">Sold out</span>'}</a><button class="hb" data-save="${p.id}" aria-label="Save ${esc(p.n)}" aria-pressed="${ids('saved').includes(p.id)}">${HT}</button><h3><a href="watch.html?id=${p.id}">${esc(p.n)}</a></h3><p class="mu">${p.mm?`${p.mm} mm, ${p.mv.toLowerCase()}`:'Holds three watches'}</p><p>${price(p)}</p></article>`;
 /* header */
 $('#mb').onclick=e=>{const o=D.body.classList.toggle('mo-n');e.currentTarget.setAttribute('aria-expanded',o);e.currentTarget.setAttribute('aria-label',o?'Close menu':'Open menu')};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&D.body.classList.contains('mo-n'))$('#mb').click()});
@@ -37,9 +37,9 @@ const fit=(el,mm0)=>{const id='f'+Math.random().toString(36).slice(2,7);el.class
 $$('[data-fit]').forEach(e=>fit(e));
 
 if(pg==='home'){
- const w=['oct','basalt','emerald','pocket','heart'].map(by);$('#win').innerHTML=w.map((p,i)=>card(p,i<2)).join('');
- $('#kinds').innerHTML=W.types.map(([n,t,i])=>`<li><a href="collection.html?type=${encodeURIComponent(n)}" data-i="${i}"><img src="img/${i}-1-s.jpg" alt="" width="560" height="700" loading="lazy"><b>${n}${n==='Accessories'?'':n.endsWith('strap')||n==='Bracelet'?' watches':'s'}</b><span>${t}</span></a></li>`).join('').replace('Pocket watchs','Pocket watches');
- $('#kp').innerHTML=W.types.map(([,,i])=>`<img src="img/${i}-1-s.jpg" alt="" data-i="${i}" loading="lazy">`).join('');
+ const w=['oct','blush','ivory','heart','walnut'].map(by);$('#win').innerHTML=w.map((p,i)=>card(p,i<2)).join('');
+ $('#kinds').innerHTML=W.types.map(([n,t,i])=>`<li><a href="collection.html?type=${encodeURIComponent(n)}" data-i="${i}"><img src="img/${i}-1-s.jpg" alt="" width="560" height="700" loading="lazy" decoding="async"><b>${n}${n==='Accessories'?'':n.endsWith('strap')||n==='Bracelet'?' watches':'s'}</b><span>${t}</span></a></li>`).join('').replace('Pocket watchs','Pocket watches');
+ $('#kp').innerHTML=W.types.map(([,,i])=>`<img src="img/${i}-1-s.jpg" alt="" data-i="${i}" loading="lazy" decoding="async">`).join('');
 }
 if(pg==='shop'){
  const mk=(el,n,vals)=>el.insertAdjacentHTML('beforeend',vals.map(v=>`<label class="ck"><input type="checkbox" name="${n}" value="${esc(v)}"><span>${esc(v)}</span><small>${P.filter(p=>(n==='t'?p.t:p.mv)===v).length}</small></label>`).join(''));
@@ -99,7 +99,7 @@ if(pg==='visit'){
  $('#days').innerHTML=ds.map((x,i)=>`<button type="button" role="radio" data-d="${i}" aria-checked="${!i}"><small>${x.toLocaleDateString('en-GB',{weekday:'short'})}</small><b>${x.getDate()}</b><small>${x.toLocaleDateString('en-GB',{month:'short'})}</small></button>`).join('');
  const sl=()=>{$('#slots').innerHTML=T.map((x,i)=>{const full=(ds[d].getDate()*7+i*5)%4===0;return `<button type="button" role="radio" data-t="${x}" aria-checked="${x===t}"${full?' disabled aria-label="'+x+' taken"':''}>${x} ${i<1?'am':'pm'}</button>`}).join('')};
  const tick=()=>{$('#tk').innerHTML=`<h2>Your viewing</h2><p class="big">${day(ds[d])}</p><p class="big">${t?t+(t==='11:00'?' am':' pm'):'Choose a time'}</p><ul>${w.map(i=>`<li><img src="img/${i}-1-s.jpg" alt="" width="560" height="700">${esc(by(i).n)}</li>`).join('')||'<li class="mu">No watches chosen yet</li>'}</ul><p class="mu">Your showroom address, Dhaka</p>`};
- $('#vw').innerHTML=P.filter(p=>p.mm&&p.stock).map(p=>`<button type="button" data-w="${p.id}" aria-pressed="${w.includes(p.id)}"><img src="img/${p.id}-1-s.jpg" alt="" width="560" height="700" loading="lazy"><span>${esc(p.n)}</span></button>`).join('');sl();tick();
+ $('#vw').innerHTML=P.filter(p=>p.mm&&p.stock).map(p=>`<button type="button" data-w="${p.id}" aria-pressed="${w.includes(p.id)}"><img src="img/${p.id}-1-s.jpg" alt="" width="560" height="700" loading="lazy" decoding="async"><span>${esc(p.n)}</span></button>`).join('');sl();tick();
  $('#vf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d){d=+b.dataset.d;t='';$$('[data-d]').forEach(x=>x.setAttribute('aria-checked',x===b));sl()}else if(b.dataset.t){t=b.dataset.t;$$('[data-t]').forEach(x=>x.setAttribute('aria-checked',x===b))}else if(b.dataset.w){const i=b.dataset.w;if(w.includes(i))w=w.filter(x=>x!==i);else if(w.length>2)return toast('Three watches at most');else w=[...w,i];b.setAttribute('aria-pressed',w.includes(i))}else return;tick()});
  $('#vf').onsubmit=e=>{e.preventDefault();if(!t){toast('Choose a time first');$('#slots button:not(:disabled)').focus();return}if(check(e.target))done(e.target,'Viewing booked',`${day(ds[d])} at ${t} ${t==='11:00'?'am':'pm'}.`)}}
 if(pg==='contact')$('#cf').onsubmit=e=>{e.preventDefault();if(check(e.target))done(e.target,'Message ready','We would call you back the same day.')};
