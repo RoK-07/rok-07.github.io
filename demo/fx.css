@@ -22,3 +22,6 @@ html.fxjs .fx.fx-in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html.fxjs .fx{transform:none!important;transition:opacity .6s ease}.fx-w{transform:none;animation:fxFade .6s forwards}.fx-btn:after{display:none}}
 
 button,input,select,textarea{font-family:inherit}
+/* phone menu: a closed menu must not be reachable by keyboard or screen reader */
+@media(max-width:760px){#ln{visibility:hidden;transition:opacity .35s,visibility 0s .35s}#ln.op{visibility:visible;transition:opacity .35s}}
+:is(a,button,summary):focus-visible{outline:2px solid currentColor;outline-offset:3px}

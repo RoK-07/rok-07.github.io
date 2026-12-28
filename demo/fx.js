@@ -13,3 +13,14 @@ function run(){
  setTimeout(()=>$$('.fx').forEach(e=>e.classList.add('fx-in')),9000);
 }
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',()=>setTimeout(run,30));else setTimeout(run,30);})();
+/* phone menu: Escape, tabbing away, or widening the window closes it and gives scrolling back */
+(()=>{const mb=document.getElementById('mb'),ln=document.getElementById('ln');if(!mb||!ln)return;
+const isOpen=()=>ln.classList.contains('op');
+const close=()=>{ln.classList.remove('op');mb.setAttribute('aria-expanded','false');document.body.classList.remove('mo');document.body.style.overflow=''};
+mb.setAttribute('aria-controls','ln');
+mb.addEventListener('click',e=>{if(isOpen()&&e.detail===0)ln.querySelector('a').focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){close();mb.focus()}});
+document.addEventListener('focusin',e=>{if(isOpen()&&e.target!==mb&&!ln.contains(e.target))close()});
+ln.addEventListener('click',e=>{if(e.target.closest('a'))close()});
+matchMedia('(min-width:761px)').addEventListener('change',e=>{if(e.matches)close()});
+addEventListener('pageshow',e=>{if(e.persisted)close()})})();
